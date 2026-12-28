@@ -1,70 +1,7 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ChameleonDither — Mastering Dither</title>
-  <meta name="description" content="Benford Wide and TPDF Wide mastering dither for 16-bit and 24-bit output.">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <nav class="nav">
-    <a class="nav__brand" href="index.html">ChameleonDither</a>
-    <div class="nav__links">
-      <a href="docs.html">Docs</a>
-      <a href="manual.html">Manual</a>
-      <a href="download.html">Download</a>
-      <a href="https://github.com/smallbutfine/ChameleonDither">GitHub</a>
-    </div>
-  </nav>
-
-  <main>
-    <header class="hero">
-      <p class="eyebrow">Mastering Dither / Final Output Stage</p>
-      <h1>ChameleonDither</h1>
-      <p class="lead">Two decorrelated final-output modes: signal-adaptive Benford Wide and classic TPDF Wide. Quantize to 16-bit or 24-bit with optional TPDF noise shaping.</p>
-      <div class="hero__actions">
-        <a class="button button--primary" href="download.html">Download</a>
-        <a class="button" href="manual.html">Read the manual</a>
-      </div>
-    </header>
-
-    <section class="section">
-      <p class="eyebrow">Algorithms</p>
-      <h2>Choose the dither behavior</h2>
-      <div class="grid">
-        <article class="card">
-          <p class="card__index">01</p>
-          <h3>Benford Wide</h3>
-          <p>Default. Uses Benford leading-digit statistics, per-channel error feedback and decorrelated alternate rounding. It adds no TPDF noise and is designed to gate quietly toward silence.</p>
-        </article>
-        <article class="card">
-          <p class="card__index">02</p>
-          <h3>TPDF Wide</h3>
-          <p>Classic triangular probability-density dither at the full, technically correct 1.0× LSB amount. Left and right channels use independent random streams.</p>
-        </article>
-        <article class="card">
-          <p class="card__index">03</p>
-          <h3>16 / 24 bit</h3>
-          <p>A two-position target-bit switch. 24-bit is the default; 16-bit is available for conventional fixed-point delivery.</p>
-        </article>
-        <article class="card">
-          <p class="card__index">04</p>
-          <h3>Noise Shaping</h3>
-          <p>Off by default. In TPDF Wide mode, 1.5 / −0.5 error feedback pushes quantization error upward in frequency.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="panel">
-      <p class="eyebrow">Placement</p>
-      <h2>Put it last</h2>
-      <p>ChameleonDither belongs after every process, immediately before 16-bit or 24-bit render/bounce. Dither once; do not dither, process, and dither again.</p>
-    </section>
-  </main>
-
-  <footer>
-    <p>ChameleonDither · AGPLv3 · <a href="https://github.com/smallbutfine/ChameleonDither">Source</a></p>
-  </footer>
-</body>
-</html>
+<html lang="zh"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChameleonDither — 母带抖动</title><link rel="stylesheet" href="../style.css"></head><body>
+<nav class="nav"><a class="nav__brand" href="index.html">ChameleonDither</a><div class="nav__links"><a href="docs.html">文档</a><a href="manual.html">手册</a><a href="download.html">下载</a><a href="https://github.com/smallbutfine/ChameleonDither">GitHub</a></div></nav>
+<main><header class="hero"><p class="eyebrow">母带抖动 / 最终输出阶段</p><h1>ChameleonDither</h1><p class="lead">两种可装饰左右声道的最终输出模式：随信号变化的 Benford Wide，以及经典 TPDF Wide。支持 16 位或 24 位输出，可选 TPDF 噪声整形。</p><div class="hero__actions"><a class="button button--primary" href="download.html">下载</a><a class="button" href="manual.html">阅读手册</a></div></header>
+<section class="section"><p class="eyebrow">算法</p><h2>选择模式</h2><div class="grid"><article class="card"><p class="card__index">01</p><h3>Benford Wide</h3><p>默认模式。使用 Benford 前导数字统计、误差反馈和左右声道去相关。不添加 TPDF 噪声。</p></article><article class="card"><p class="card__index">02</p><h3>TPDF Wide</h3><p>经典三角概率密度抖动，完整 1.0× LSB，左右声道使用独立随机流。</p></article><article class="card"><p class="card__index">03</p><h3>16 / 24 位</h3><p>选择最终位深；24 位为默认值。</p></article><article class="card"><p class="card__index">04</p><h3>噪声整形</h3><p>默认关闭；仅用于 TPDF Wide，使用 1.5 / −0.5 误差反馈。</p></article></div></section>
+<section class="panel"><p class="eyebrow">位置</p><h2>放在最后</h2><p>放在所有处理器之后，紧邻 16/24 位渲染或导出。只进行一次抖动，不要重复处理后再次抖动。</p></section></main>
+<footer><p>ChameleonDither · AGPLv3 · <a href="https://github.com/smallbutfine/ChameleonDither">源代码</a></p></footer></body></html>

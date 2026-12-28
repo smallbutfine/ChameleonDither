@@ -1,70 +1,7 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>ChameleonDither — Mastering Dither</title>
-  <meta name="description" content="Benford Wide and TPDF Wide mastering dither for 16-bit and 24-bit output.">
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <nav class="nav">
-    <a class="nav__brand" href="index.html">ChameleonDither</a>
-    <div class="nav__links">
-      <a href="docs.html">Docs</a>
-      <a href="manual.html">Manual</a>
-      <a href="download.html">Download</a>
-      <a href="https://github.com/smallbutfine/ChameleonDither">GitHub</a>
-    </div>
-  </nav>
-
-  <main>
-    <header class="hero">
-      <p class="eyebrow">Mastering Dither / Final Output Stage</p>
-      <h1>ChameleonDither</h1>
-      <p class="lead">Two decorrelated final-output modes: signal-adaptive Benford Wide and classic TPDF Wide. Quantize to 16-bit or 24-bit with optional TPDF noise shaping.</p>
-      <div class="hero__actions">
-        <a class="button button--primary" href="download.html">Download</a>
-        <a class="button" href="manual.html">Read the manual</a>
-      </div>
-    </header>
-
-    <section class="section">
-      <p class="eyebrow">Algorithms</p>
-      <h2>Choose the dither behavior</h2>
-      <div class="grid">
-        <article class="card">
-          <p class="card__index">01</p>
-          <h3>Benford Wide</h3>
-          <p>Default. Uses Benford leading-digit statistics, per-channel error feedback and decorrelated alternate rounding. It adds no TPDF noise and is designed to gate quietly toward silence.</p>
-        </article>
-        <article class="card">
-          <p class="card__index">02</p>
-          <h3>TPDF Wide</h3>
-          <p>Classic triangular probability-density dither at the full, technically correct 1.0× LSB amount. Left and right channels use independent random streams.</p>
-        </article>
-        <article class="card">
-          <p class="card__index">03</p>
-          <h3>16 / 24 bit</h3>
-          <p>A two-position target-bit switch. 24-bit is the default; 16-bit is available for conventional fixed-point delivery.</p>
-        </article>
-        <article class="card">
-          <p class="card__index">04</p>
-          <h3>Noise Shaping</h3>
-          <p>Off by default. In TPDF Wide mode, 1.5 / −0.5 error feedback pushes quantization error upward in frequency.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="panel">
-      <p class="eyebrow">Placement</p>
-      <h2>Put it last</h2>
-      <p>ChameleonDither belongs after every process, immediately before 16-bit or 24-bit render/bounce. Dither once; do not dither, process, and dither again.</p>
-    </section>
-  </main>
-
-  <footer>
-    <p>ChameleonDither · AGPLv3 · <a href="https://github.com/smallbutfine/ChameleonDither">Source</a></p>
-  </footer>
-</body>
-</html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChameleonDither — мастеринг-дайтер</title><link rel="stylesheet" href="../style.css"></head><body>
+<nav class="nav"><a class="nav__brand" href="index.html">ChameleonDither</a><div class="nav__links"><a href="docs.html">Документация</a><a href="manual.html">Руководство</a><a href="download.html">Скачать</a><a href="https://github.com/smallbutfine/ChameleonDither">GitHub</a></div></nav>
+<main><header class="hero"><p class="eyebrow">Мастеринг-дайтер / заключительный этап</p><h1>ChameleonDither</h1><p class="lead">Два декоррелированных режима: Benford Wide с адаптацией к сигналу и классический TPDF Wide. Выход 16 или 24 бита, с необязательным TPDF noise shaping.</p><div class="hero__actions"><a class="button button--primary" href="download.html">Скачать</a><a class="button" href="manual.html">Читать руководство</a></div></header>
+<section class="section"><p class="eyebrow">Алгоритмы</p><h2>Выберите режим</h2><div class="grid"><article class="card"><p class="card__index">01</p><h3>Benford Wide</h3><p>По умолчанию. Статистика Бенфорда, обратная связь ошибки и декоррелированные решения L/R. TPDF-шум не добавляется.</p></article><article class="card"><p class="card__index">02</p><h3>TPDF Wide</h3><p>Классический треугольный TPDF с полной величиной 1,0× LSB и независимыми потоками случайных данных.</p></article><article class="card"><p class="card__index">03</p><h3>16 / 24 бита</h3><p>Переключатель целевой глубины. По умолчанию 24 бита.</p></article><article class="card"><p class="card__index">04</p><h3>Noise Shaping</h3><p>По умолчанию выключен. В TPDF Wide переносит ошибку вверх по спектру коэффициентами 1,5 / −0,5.</p></article></div></section>
+<section class="panel"><p class="eyebrow">Размещение</p><h2>В самом конце</h2><p>После всех процессов, непосредственно перед рендером/экспортом 16 или 24 бита. Дитерить один раз, без повторной обработки затем.</p></section></main>
+<footer><p>ChameleonDither · AGPLv3 · <a href="https://github.com/smallbutfine/ChameleonDither">Исходники</a></p></footer></body></html>

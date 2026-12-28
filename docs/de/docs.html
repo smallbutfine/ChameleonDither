@@ -1,36 +1,9 @@
 <!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Documentation — ChameleonDither</title><link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <nav class="nav">
-    <a class="nav__brand" href="index.html">ChameleonDither</a>
-    <div class="nav__links"><a href="docs.html">Docs</a><a href="manual.html">Manual</a><a href="download.html">Download</a><a href="https://github.com/smallbutfine/ChameleonDither">GitHub</a></div>
-  </nav>
-  <main class="document">
-    <p class="eyebrow">Reference</p><h1>Technical Documentation</h1>
-    <h2>Parameters</h2>
-    <table><thead><tr><th>Parameter</th><th>Values</th><th>Default</th><th>Effect</th></tr></thead><tbody>
-      <tr><td>Target Bits</td><td>16 / 24</td><td>24</td><td>Fixed-point quantization grid</td></tr>
-      <tr><td>Noise Shaping</td><td>Off / On</td><td>Off</td><td>TPDF 1.5 / −0.5 error feedback</td></tr>
-      <tr><td>Mode</td><td>Benford Wide / TPDF Wide</td><td>Benford Wide</td><td>Dither algorithm</td></tr>
-      <tr><td>Bypass</td><td>Off / On</td><td>Off</td><td>Unquantized passthrough</td></tr>
-    </tbody></table>
-
-    <h2>Bit depth convention</h2>
-    <p>16-bit quantization uses scale 32768. 24-bit quantization uses scale 8388608. The input is normalized, quantized to the fixed-point grid, clamped to ±1 and converted back to normalized floating-point audio.</p>
-
-    <h2>Benford Wide implementation</h2>
-    <p>For each channel, floor and ceil candidates are compared by the leading-digit histogram totals of their values. A candidate is chosen to move the histogram closer to Benford realness. The quantization error is fed back and clamped to ±|scaled input|. Identical L/R decisions are forced apart by alternate quantization steps.</p>
-
-    <h2>TPDF Wide implementation</h2>
-    <p>Each channel maintains independent pseudo-random state. Two uniform draws are summed, producing triangular PDF dither at exactly 1.0× LSB. Optional noise shaping applies 1.5 / −0.5 coefficients.</p>
-
-    <h2>Licensing and attribution</h2>
-    <p>ChameleonDither is distributed under the repository AGPLv3 terms. JUCE is subject to JUCE dual licensing. APC UI assets retain their original licence files. Benford/TPDF/PaulWide-derived concepts retain source attribution in <code>Source/DitherEngine.hpp</code>.</p>
-  </main>
-  <footer><p>ChameleonDither · AGPLv3</p></footer>
-</body>
-</html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dokumentation — ChameleonDither</title><link rel="stylesheet" href="../style.css"></head><body>
+<nav class="nav"><a class="nav__brand" href="index.html">ChameleonDither</a><div class="nav__links"><a href="docs.html">Doku</a><a href="manual.html">Handbuch</a><a href="download.html">Download</a></div></nav>
+<main class="document"><p class="eyebrow">Technische Referenz</p><h1>Dokumentation</h1>
+<h2>Parameter</h2><table><thead><tr><th>Parameter</th><th>Werte</th><th>Standard</th><th>Bedeutung</th></tr></thead><tbody><tr><td>Ziel-Bits</td><td>16 / 24</td><td>24</td><td>Quantisierungsraster</td></tr><tr><td>Noise Shaping</td><td>Aus / Ein</td><td>Aus</td><td>TPDF-Fehler-Rückkopplung</td></tr><tr><td>Modus</td><td>Benford Wide / TPDF Wide</td><td>Benford Wide</td><td>Dither-Algorithmus</td></tr><tr><td>Bypass</td><td>Aus / Ein</td><td>Aus</td><td>Unquantisierter Durchgang</td></tr></tbody></table>
+<h2>16/24-Bit-Konvention</h2><p>16 Bit verwendet die Skala 32768; 24 Bit verwendet 8388608. Das Eingangsbild wird auf das feste Raster quantisiert und danach wieder auf normalen Audiopegel zurückgeführt.</p>
+<h2>Algorithmus Benford Wide</h2><p>Vergleicht Floor/Ceil anhand der Leitziffern-Histogramme und führt den Quantisierungsfehler zurück. Identische L/R-Entscheidungen werden dekorreliert.</p>
+<h2>Algorithmus TPDF Wide</h2><p>Unabhängiger L/R-Zufallszustand, Summe zweier gleichverteilter Werte, Dreieckswahrscheinlichkeit bei 1,0× LSB-Menge.</p></main>
+<footer><p>ChameleonDither · AGPLv3</p></footer></body></html>

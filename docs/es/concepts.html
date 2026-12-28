@@ -1,15 +1,1 @@
-<!doctype html>
-<html lang="en">
-<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Concepts — ChameleonDither</title><link rel="stylesheet" href="style.css"></head>
-<body>
-<nav class="nav"><a class="nav__brand" href="index.html">ChameleonDither</a><div class="nav__links"><a href="docs.html">Docs</a><a href="manual.html">Manual</a><a href="download.html">Download</a><a href="https://github.com/smallbutfine/ChameleonDither">GitHub</a></div></nav>
-<main class="document">
-<h1>Dither Concepts</h1>
-<h2>Why dither?</h2><p>Reducing floating-point audio to fixed-point loses low-level bits. Dither decorrelates the resulting quantization error and prevents deterministic harmonic distortion at low levels.</p>
-<h2>Benford Wide</h2><p>Benford Wide is inspired by Benford realness / NJAD-type processing: no TPDF noise is added. Floor/ceil choices are selected by histogram balance and quantization error is fed back. The residual noise is signal-following and gates toward silence instead of maintaining a constant noise floor.</p>
-<h2>TPDF Wide</h2><p>TPDF Wide is textbook TPDF dither. Two uniform noises sum to a triangular distribution. At 1.0× amount, there is one LSB of peak-to-peak triangle dither and a constant noise floor. Independent left/right random streams keep the residual decorrelated.</p>
-<h2>Noise shaping</h2><p>In TPDF Wide mode, noise shaping feeds error back at 1.5 / −0.5. This pushes more residual energy upward in frequency where hearing is often less sensitive. It is optional and off by default.</p>
-<h2>Placement</h2><p>Always place ChameleonDither last, once, immediately before the 16/24-bit render/bounce. Do not dither, process, and dither again.</p>
-</main>
-<footer><p>ChameleonDither · AGPLv3</p></footer>
-</body></html>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Conceptos — ChameleonDither</title><link rel="stylesheet" href="../style.css"></head><body><nav class="nav"><a class="nav__brand" href="index.html">ChameleonDither</a><div class="nav__links"><a href="docs.html">Documentación</a><a href="manual.html">Manual</a><a href="download.html">Descargar</a></div></nav><main class="document"><h1>Conceptos de dither</h1><h2>Por qué dither</h2><p>Reducir a 16/24 bits pierde niveles bajos. El dither hace que el error de cuantización sea menos correlado y menos distorsionado.</p><h2>Benford Wide</h2><p>Sin ruido TPDF añadido. Elige entre floor y ceil según estadísticas Benford y realimenta el error con límite según la señal.</p><h2>TPDF Wide</h2><p>Dos ruidos uniformes forman una distribución triangular. A 1,0× el TPDF está técnicamente completo y por canal hay streams independientes.</p><h2>Colocación</h2><p>Siempre al final, una sola vez, justo antes del render/bounce de 16/24 bits.</p></main><footer><p>ChameleonDither · AGPLv3</p></footer></body></html>
