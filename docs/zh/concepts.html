@@ -1,29 +1,6 @@
-<!DOCTYPE html><html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChameleonDither - 概念</title><link rel="stylesheet" href="../style.css"><style>.crossbar{background:#0d1117;border-bottom:1px solid #30363d;padding:10px 20px;text-align:center;font-size:.85em}.crossbar a{color:#8b949e;text-decoration:none;padding:4px 10px;font-weight:500}.crossbar a:hover{color:#ffb000}.crossbar-sep{color:#30363d;margin:0 6px}</style></head><body><div class="crossbar">
-  <a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a>
-  <span class="crossbar-sep">|</span>
-  <a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a>
-  <span class="crossbar-sep">|</span>
-  <a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a>
-  <span class="crossbar-sep">|</span>
-  <a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a>
-  <span class="crossbar-sep">|</span>
-  <a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a>
-  <span class="crossbar-sep">|</span>
-  <a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a>
-  <span class="crossbar-sep">|</span>
-  <a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a>
-  <span class="crossbar-sep">|</span>
-  <a href="https://smallbutfine.github.io/ChameleonDither/">Dither</a>
-</div><header><div class="container"><h1>CHAMELEON<span class="accent">DITHER</span></h1><p class="subtitle">概念</p><nav>
-      <a href="../index.html">Home</a>
-      <a href="../manual.html">Manual</a>
-      <a href="../concepts.html">Concepts</a>
-      <a href="../docs.html">Docs</a>
-      <a href="../download.html">Download</a>
-      <a href="../de/index.html">DE</a>
-      <a href="../es/index.html">ES</a>
-      <a href="../fr/index.html">FR</a>
-      <a href="../pt/index.html">PT</a>
-      <a href="../ru/index.html">RU</a>
-      <a href="../zh/index.html">ZH</a>
-    </nav></div></header><section><div class="container"><h2>为什么需要抖动</h2><p>降低到 16/24 位会损失低电平信息。抖动使量化误差与信号相关性降低。</p><h2>Benford Wide</h2><p>不添加固定 TPDF 噪声。使用首位数字统计选择 floor/ceil，并反馈受幅度限制的误差。</p><h2>TPDF Wide</h2><p>两个独立均匀噪声形成三角概率密度，完整 1.0x LSB。</p><h2>放置位置</h2><p>始终放在最后，只执行一次，紧接 16/24 位渲染或导出之前。</p></div></section><footer><div class="container"><p>ChameleonDither - GNU AGPLv3。</p></div></footer></body></html>
+<!DOCTYPE html>
+<html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChameleonDither — 概念</title><link rel="stylesheet" href="../style.css"><style>.crossbar{background:#0d1117;border-bottom:1px solid #30363d;padding:10px 20px;text-align:center;font-size:.85em}.crossbar a{color:#8b949e;text-decoration:none;padding:4px 10px;font-weight:500}.crossbar a:hover{color:#ffb000}.crossbar-sep{color:#30363d;margin:0 6px}</style></head><body>
+<div class="crossbar"><a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonDither/">Dither</a></div>
+<header><div class="container"><h1>CHAMELEON<span class="accent">DITHER</span></h1><p class="subtitle">概念</p><nav><a href="index.html">首页</a><a href="manual.html">手册</a><a href="concepts.html">概念</a><a href="docs.html">文档</a><a href="download.html">下载</a></nav></div></header>
+<section><div class="container"><h2>为什么需要抖动</h2><p>降低到16/24位会损失低电平信息。抖动使量化误差与信号相关性降低。</p><h2>Benford Wide</h2><p>不添加固定TPDF噪声。使用首位数字直方图选择floor/ceil，并反馈受幅度限制的误差。</p><h2>TPDF Wide</h2><p>两个独立均匀噪声形成三角PDF，完整为1.0× LSB。</p><h2>放置位置</h2><p>始终放在最后，只执行一次，紧接16/24位渲染或导出之前。</p></div></section>
+<footer><div class="container"><p>ChameleonDither — GNU AGPLv3。</p></div></footer></body></html>

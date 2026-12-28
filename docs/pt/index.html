@@ -1,35 +1,7 @@
 <!DOCTYPE html>
-<html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ChameleonDither - Dither de Masterização</title><link rel="stylesheet" href="../style.css"><style>.crossbar{background:#0d1117;border-bottom:1px solid #30363d;padding:10px 20px;text-align:center;font-size:.85em}.crossbar a{color:#8b949e;text-decoration:none;padding:4px 10px;font-weight:500}.crossbar a:hover{color:#ffb000}.crossbar-sep{color:#30363d;margin:0 6px}</style></head><body>
-<div class="crossbar">
-  <a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a>
-  <span class="crossbar-sep">|</span>
-  <a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a>
-  <span class="crossbar-sep">|</span>
-  <a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a>
-  <span class="crossbar-sep">|</span>
-  <a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a>
-  <span class="crossbar-sep">|</span>
-  <a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a>
-  <span class="crossbar-sep">|</span>
-  <a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a>
-  <span class="crossbar-sep">|</span>
-  <a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a>
-  <span class="crossbar-sep">|</span>
-  <a href="https://smallbutfine.github.io/ChameleonDither/">Dither</a>
-</div>
-<header><div class="container"><h1>CHAMELEON<span class="accent">DITHER</span></h1><p class="subtitle">Dither de masterização — Benford Wide e TPDF Wide</p><nav>
-      <a href="../index.html">Home</a>
-      <a href="../manual.html">Manual</a>
-      <a href="../concepts.html">Concepts</a>
-      <a href="../docs.html">Docs</a>
-      <a href="../download.html">Download</a>
-      <a href="../de/index.html">DE</a>
-      <a href="../es/index.html">ES</a>
-      <a href="../fr/index.html">FR</a>
-      <a href="../pt/index.html">PT</a>
-      <a href="../ru/index.html">RU</a>
-      <a href="../zh/index.html">ZH</a>
-    </nav></div></header>
-<section><div class="container"><h2>Visão geral</h2><p>ChameleonDither oferece dois modos decorrelados para saída: Benford Wide adaptativo ao sinal e TPDF Wide clássico. 16 ou 24 bits, com noise shaping TPDF opcional.</p><div class="feature-grid"><div class="feature-card"><h3>BENFORD WIDE</h3><p>Histograma Benford, realimentação de erro e decisões L/R decorreladas. Não adiciona ruído TPDF fixo.</p></div><div class="feature-card"><h3>TPDF WIDE</h3><p>TPDF triangular clássico em 1,0× LSB completo com streams independentes L/R.</p></div><div class="feature-card"><h3>16 / 24 BITS</h3><p>Profundidade final. 24 bits é o padrão.</p></div><div class="feature-card"><h3>NOISE SHAPING</h3><p>Desligado por padrão. TPDF Wide usa realimentação 1,5 / −0,5.</p></div></div></div></section>
-<section><div class="container"><h2>Posição</h2><p>Coloque ChameleonDither depois de todos os processadores e imediatamente antes do render/bounce 16/24 bits. Dithere uma vez.</p></div></section>
-<footer><div class="container"><p>ChameleonDither - GNU AGPLv3.</p><p><a href="https://github.com/smallbutfine/ChameleonDither">Repositório GitHub</a></p></div></footer></body></html>
+<html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ChameleonDither — Dither de Masterização</title><link rel="stylesheet" href="../style.css"><style>.crossbar{background:#0d1117;border-bottom:1px solid #30363d;padding:10px 20px;text-align:center;font-size:.85em}.crossbar a{color:#8b949e;text-decoration:none;padding:4px 10px;font-weight:500}.crossbar a:hover{color:#ffb000}.crossbar-sep{color:#30363d;margin:0 6px}</style></head><body>
+<div class="crossbar"><a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonDither/">Dither</a></div>
+<header><div class="container"><h1>CHAMELEON<span class="accent">DITHER</span></h1><p class="subtitle">Dither de masterização — Benford Wide e TPDF Wide</p><nav><a href="index.html">Início</a><a href="manual.html">Manual</a><a href="concepts.html">Conceitos</a><a href="docs.html">Docs</a><a href="download.html">Download</a><a href="../de/index.html">DE</a><a href="../es/index.html">ES</a><a href="../fr/index.html">FR</a><a href="index.html">PT</a><a href="../ru/index.html">RU</a><a href="../zh/index.html">ZH</a></nav></div></header>
+<section><div class="container"><h2>Visão geral</h2><p>ChameleonDither oferece dois modos decorrelados para saída: Benford Wide adaptativo ao sinal e TPDF Wide clássico. 16 ou 24 bits, com noise shaping TPDF opcional.</p><div class="feature-grid"><div class="feature-card"><h3>BENFORD WIDE</h3><p>Histograma Benford, realimentação e decisões L/R decorreladas. Sem ruído TPDF fixo.</p></div><div class="feature-card"><h3>TPDF WIDE</h3><p>TPDF clássico em 1,0× LSB completo com streams independentes L/R.</p></div><div class="feature-card"><h3>16 / 24 BITS</h3><p>Profundidade final. 24 bits por padrão.</p></div><div class="feature-card"><h3>NOISE SHAPING</h3><p>Desligado por padrão. TPDF Wide usa realimentação 1,5 / −0,5.</p></div></div></div></section>
+<section><div class="container"><h2>Coloque por último</h2><p>Coloque após todos os processos e imediatamente antes do render/bounce 16/24 bits. Dithere uma vez.</p></div></section>
+<footer><div class="container"><p>ChameleonDither — GNU AGPLv3.</p><p><a href="https://github.com/smallbutfine/ChameleonDither">Repositório GitHub</a></p></div></footer></body></html>
