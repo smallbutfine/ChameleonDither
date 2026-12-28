@@ -153,7 +153,9 @@ jobs:
           if-no-files-found: error
 
   release:
-    if: github.ref_type == 'tag'
+    # github.ref_type can be unreliable on rerun-attempts; also accept a
+    # direct refs/tags/ ref and a v* ref_name, so reruns can still release.
+    if: startsWith(github.ref, 'refs/tags/') || github.ref_type == 'tag' || startsWith(github.ref_name, 'v')
     needs: [build-windows, build-macos, build-linux]
     runs-on: ubuntu-latest
     # Creating a GitHub Release requires write access to contents;
