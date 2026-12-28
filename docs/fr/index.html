@@ -1,7 +1,35 @@
 <!DOCTYPE html>
 <html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ChameleonDither - Dither de mastering</title><link rel="stylesheet" href="../style.css"><style>.crossbar{background:#0d1117;border-bottom:1px solid #30363d;padding:10px 20px;text-align:center;font-size:.85em}.crossbar a{color:#8b949e;text-decoration:none;padding:4px 10px;font-weight:500}.crossbar a:hover{color:#ffb000}.crossbar-sep{color:#30363d;margin:0 6px}</style></head><body>
-<div class="crossbar"><a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonDither/">Dither</a></div>
-<header><div class="container"><h1>CHAMELEON<span class="accent">DITHER</span></h1><p class="subtitle">Dither de mastering — Benford Wide et TPDF Wide</p><nav><a href="index.html">Accueil</a><a href="manual.html">Manuel</a><a href="concepts.html">Concepts</a><a href="docs.html">Docs</a><a href="download.html">Télécharger</a><a href="../de/index.html">DE</a><a href="../es/index.html">ES</a><a href="index.html">FR</a><a href="../pt/index.html">PT</a><a href="../ru/index.html">RU</a><a href="../zh/index.html">ZH</a></nav></div></header>
+<div class="crossbar">
+  <a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonDither/">Dither</a>
+</div>
+<header><div class="container"><h1>CHAMELEON<span class="accent">DITHER</span></h1><p class="subtitle">Dither de mastering — Benford Wide et TPDF Wide</p><nav>
+      <a href="../index.html">Home</a>
+      <a href="../manual.html">Manual</a>
+      <a href="../concepts.html">Concepts</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../download.html">Download</a>
+      <a href="../de/index.html">DE</a>
+      <a href="../es/index.html">ES</a>
+      <a href="../fr/index.html">FR</a>
+      <a href="../pt/index.html">PT</a>
+      <a href="../ru/index.html">RU</a>
+      <a href="../zh/index.html">ZH</a>
+    </nav></div></header>
 <section><div class="container"><h2>Vue d'ensemble</h2><p>ChameleonDither fournit deux modes décorrelés de sortie : Benford Wide adaptatif au signal et TPDF Wide classique. Sélection 16/24 bits, avec noise shaping TPDF optionnel.</p><div class="feature-grid"><div class="feature-card"><h3>BENFORD WIDE</h3><p>Histogrammes Benford, rétroaction d'erreur et décisions L/R décorrelées. Aucun bruit TPDF fixe ajouté.</p></div><div class="feature-card"><h3>TPDF WIDE</h3><p>TPDF triangulaire complet à 1,0× LSB avec générateurs L/R indépendants.</p></div><div class="feature-card"><h3>16 / 24 BITS</h3><p>Sélecteur de profondeur finale. 24 bits par défaut.</p></div><div class="feature-card"><h3>NOISE SHAPING</h3><p>Off par défaut. Rétroaction 1,5 / -0,5 en mode TPDF Wide.</p></div></div></div></section>
 <section><div class="container"><h2>Placer en dernier</h2><p>Placez ChameleonDither après tous les processus, juste avant le rendu/bounce 16 ou 24 bits. Dithérisez une fois, jamais plusieurs fois après traitement.</p></div></section>
 <footer><div class="container"><p>ChameleonDither - GNU AGPLv3.</p><p><a href="https://github.com/smallbutfine/ChameleonDither">Dépôt GitHub</a></p></div></footer></body></html>

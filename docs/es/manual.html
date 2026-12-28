@@ -1,7 +1,35 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ChameleonDither - Manual</title><link rel="stylesheet" href="../style.css"><style>.crossbar{background:#0d1117;border-bottom:1px solid #30363d;padding:10px 20px;text-align:center;font-size:.85em}.crossbar a{color:#8b949e;text-decoration:none;padding:4px 10px;font-weight:500}.crossbar a:hover{color:#ffb000}.crossbar-sep{color:#30363d;margin:0 6px}</style></head><body>
-<div class="crossbar"><a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonDither/">Dither</a></div>
-<header><div class="container"><h1>CHAMELEON<span class="accent">DITHER</span></h1><p class="subtitle">Manual de usuario</p><nav><a href="index.html">Inicio</a><a href="manual.html">Manual</a><a href="concepts.html">Conceptos</a><a href="docs.html">Docs</a><a href="download.html">Descargar</a><a href="../de/index.html">DE</a><a href="index.html">ES</a><a href="../fr/index.html">FR</a><a href="../pt/index.html">PT</a><a href="../ru/index.html">RU</a><a href="../zh/index.html">ZH</a></nav></div></header>
+<div class="crossbar">
+  <a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonDither/">Dither</a>
+</div>
+<header><div class="container"><h1>CHAMELEON<span class="accent">DITHER</span></h1><p class="subtitle">Manual de usuario</p><nav>
+      <a href="../index.html">Home</a>
+      <a href="../manual.html">Manual</a>
+      <a href="../concepts.html">Concepts</a>
+      <a href="../docs.html">Docs</a>
+      <a href="../download.html">Download</a>
+      <a href="../de/index.html">DE</a>
+      <a href="../es/index.html">ES</a>
+      <a href="../fr/index.html">FR</a>
+      <a href="../pt/index.html">PT</a>
+      <a href="../ru/index.html">RU</a>
+      <a href="../zh/index.html">ZH</a>
+    </nav></div></header>
 <section><div class="container"><h2>Propósito</h2><p>ChameleonDither es la etapa final de cuantización. Convierte la señal flotante a una rejilla fija de 16 o 24 bits y controla el ruido residual.</p></div></section>
 <section><div class="container"><h2>Inicio rápido</h2><ol><li>Coloca ChameleonDither después de todos los procesos.</li><li>Deja el Modo en Benford Wide para el comportamiento silencioso y adaptable al señal.</li><li>Deja Target Bits en 24 salvo que entregues realmente a 16 bits.</li><li>Deja Noise Shaping desactivado hasta que quieras el ruido TPDF ajustado.</li><li>Selecciona TPDF Wide para dither triangular convencional al volumen completo.</li><li>Usa Bypass solo para comparar antes/después.</li></ol></div></section>
 <section><div class="container"><h2>Referencia de parámetros</h2><table><thead><tr><th>Parámetro</th><th>Ajuste</th><th>Predeterminado</th><th>Descripción</th></tr></thead><tbody><tr><td><strong>Target Bits</strong></td><td>16 / 24</td><td>24</td><td>16 usa escala 32768; 24 usa escala 8388608.</td></tr><tr><td><strong>Noise Shaping</strong></td><td>OFF / ON</td><td>OFF</td><td>Solo TPDF Wide. Retroalimentación 1,5 / −0,5.</td></tr><tr><td><strong>Mode</strong></td><td>Benford Wide / TPDF Wide</td><td>Benford Wide</td><td>Redondeo adaptable o dither triangular convencional.</td></tr><tr><td><strong>Bypass</strong></td><td>OFF / ON</td><td>OFF</td><td>Pasaje sin cuantización ni dither.</td></tr></tbody></table></div></section>

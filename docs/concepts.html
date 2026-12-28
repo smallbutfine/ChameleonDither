@@ -1,6 +1,34 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ChameleonDither — Concepts</title><link rel="stylesheet" href="style.css"><style>.crossbar{background:#0d1117;border-bottom:1px solid #30363d;padding:10px 20px;text-align:center;font-size:.85em}.crossbar a{color:#8b949e;text-decoration:none;padding:4px 10px;font-weight:500}.crossbar a:hover{color:#ffb000}.crossbar-sep{color:#30363d;margin:0 6px}</style></head><body>
-<div class="crossbar"><a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonDither/">Dither</a></div>
-<header><div class="container"><h1>CHAMELEON<span class="accent">DITHER</span></h1><p class="subtitle">Concepts</p><nav><a href="index.html">Home</a><a href="manual.html">Manual</a><a href="concepts.html">Concepts</a><a href="docs.html">Docs</a><a href="download.html">Download</a><a href="de/index.html">DE</a><a href="es/index.html">ES</a><a href="fr/index.html">FR</a><a href="pt/index.html">PT</a><a href="ru/index.html">RU</a><a href="zh/index.html">ZH</a></nav></div></header>
+<div class="crossbar">
+  <a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a>
+  <span class="crossbar-sep">|</span>
+  <a href="https://smallbutfine.github.io/ChameleonDither/">Dither</a>
+</div>
+<header><div class="container"><h1>CHAMELEON<span class="accent">DITHER</span></h1><p class="subtitle">Concepts</p><nav>
+      <a href="index.html">Home</a>
+      <a href="manual.html">Manual</a>
+      <a href="concepts.html">Concepts</a>
+      <a href="docs.html">Docs</a>
+      <a href="download.html">Download</a>
+      <a href="de/index.html">DE</a>
+      <a href="es/index.html">ES</a>
+      <a href="fr/index.html">FR</a>
+      <a href="pt/index.html">PT</a>
+      <a href="ru/index.html">RU</a>
+      <a href="zh/index.html">ZH</a>
+    </nav></div></header>
 <section><div class="container"><h2>Why Dither?</h2><p>Reducing a floating-point mix to fixed-point loses low-level information. Dither decorrelates the quantization error, reduces deterministic distortion and makes silence/low-level transitions less obvious.</p><h2>Benford Wide</h2><p>Benford Wide chooses floor or ceil from the Benford behavior of the leading digit, feeds quantization error back and clamps it to signal magnitude. Identical L/R decisions are decorrelated. It adds no TPDF random noise.</p><h2>TPDF Wide</h2><p>TPDF Wide sums two independent uniform random values per channel. It produces triangular PDF dither at full 1.0× LSB amount and is the conventional fallback.</p><h2>Noise Shaping</h2><p>Optional in TPDF Wide. 1.5 / −0.5 error feedback moves residual quantization energy upward in frequency. It is off by default.</p><h2>Placement</h2><p>Place ChameleonDither as the last process, once, immediately before the 16/24-bit output or bounce.</p></div></section>
 <footer><div class="container"><p>ChameleonDither — GNU AGPLv3.</p><p><a href="https://github.com/smallbutfine/ChameleonDither">GitHub Repository</a></p></div></footer></body></html>
