@@ -1,41 +1,11 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Manual — ChameleonDither</title><link rel="stylesheet" href="style.css">
-</head>
-<body>
-  <nav class="nav">
-    <a class="nav__brand" href="index.html">ChameleonDither</a>
-    <div class="nav__links"><a href="docs.html">Docs</a><a href="manual.html">Manual</a><a href="download.html">Download</a><a href="https://github.com/smallbutfine/ChameleonDither">GitHub</a></div>
-  </nav>
-  <main class="document">
-    <p class="eyebrow">Reference manual</p>
-    <h1>ChameleonDither Manual</h1>
-
-    <h2>Purpose</h2>
-    <p>ChameleonDither is the final quantization stage of a mix or mastering chain. It converts floating-point audio to a simulated 16-bit or 24-bit fixed-point grid while controlling the character and audibility of the resulting quantization noise.</p>
-
-    <h2>Controls</h2>
-    <dl>
-      <dt>Target Bits</dt><dd><strong>24</strong> or <strong>16</strong>. 24 bit is the default and is normally the least audible. Switch to 16 bit only for a 16-bit fixed-point delivery or intentional low-bit audition.</dd>
-      <dt>Noise Shaping</dt><dd>Off by default. TPDF Wide only. Uses 1.5 / −0.5 error feedback to move quantization noise upward. Benford Wide has signal-tracking shaping internally and should not receive added TPDF shaping.</dd>
-      <dt>Mode</dt><dd><strong>Benford Wide</strong> is the default. <strong>TPDF Wide</strong> is the conventional triangular dither fallback. The Benford mode adds no TPDF random noise and is designed to gate quietly on silence.</dd>
-      <dt>Bypass</dt><dd>Passes the host signal through without dither or quantization.</dd>
-    </dl>
-
-    <h2>Benford Wide</h2>
-    <p>Benford Wide examines floor and ceil candidates in the target grid, compares their leading-digit histograms to a Benford distribution, then chooses the candidate closer to Benford realness. Quantization error is fed back and clamped to the current signal magnitude. Separate left/right histories and decorrelation logic prevent identical residual decisions.</p>
-
-    <h2>TPDF Wide</h2>
-    <p>TPDF Wide uses two independent uniform random values per channel. Their sum is triangular and is added at exactly 1.0× LSB. The result is standard TPDF dither with independent left/right noise. Enable Noise Shaping only if the high-frequency trade-off is desired.</p>
-
-    <h2>Placement</h2>
-    <p>Place ChameleonDither after every EQ, compressor, limiter, saturation, up/down-sampler and spatial effect. Place it immediately before 16/24-bit output or bounce. Dither once; do not dither, process, and dither again.</p>
-
-    <h2>Formats</h2>
-    <p>VST3, AU on macOS, CLAP and Standalone.</p>
-  </main>
-  <footer><p>ChameleonDither · AGPLv3</p></footer>
-</body>
-</html>
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ChameleonDither — User Manual</title><link rel="stylesheet" href="style.css"><style>.crossbar{background:#0d1117;border-bottom:1px solid #30363d;padding:10px 20px;text-align:center;font-size:.85em}.crossbar a{color:#8b949e;text-decoration:none;padding:4px 10px;font-weight:500}.crossbar a:hover{color:#ffb000}.crossbar-sep{color:#30363d;margin:0 6px}</style></head><body>
+<div class="crossbar"><a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonDither/">Dither</a></div>
+<header><div class="container"><h1>CHAMELEON<span class="accent">DITHER</span></h1><p class="subtitle">User Manual</p><nav><a href="index.html">Home</a><a href="manual.html">Manual</a><a href="concepts.html">Concepts</a><a href="docs.html">Docs</a><a href="download.html">Download</a><a href="de/index.html">DE</a><a href="es/index.html">ES</a><a href="fr/index.html">FR</a><a href="pt/index.html">PT</a><a href="ru/index.html">RU</a><a href="zh/index.html">ZH</a></nav></div></header>
+<section><div class="container"><h2>Purpose</h2><p>ChameleonDither is the last stage before fixed-point output. It quantizes normalized audio to a 16-bit or 24-bit grid and controls the residual quantization behavior.</p></div></section>
+<section><div class="container"><h2>Quick Start</h2><ol><li>Place ChameleonDither after every EQ, compressor, limiter, saturation, up/down-sampler and spatial effect.</li><li>Leave Mode at Benford Wide for the quiet, signal-adaptive default.</li><li>Leave Target Bits at 24 unless the destination is genuinely 16-bit fixed-point.</li><li>Leave Noise Shaping off until TPDF Wide behavior is specifically desired.</li><li>Select TPDF Wide for conventional triangular dither at the full 1.0× amount.</li><li>Toggle Bypass for instant before/after comparison.</li></ol></div></section>
+<section><div class="container"><h2>Parameter Reference</h2><table><thead><tr><th>Parameter</th><th>Setting</th><th>Default</th><th>Description</th></tr></thead><tbody><tr><td><strong>Target Bits</strong></td><td>16 / 24</td><td>24</td><td>16 uses scale 32768; 24 uses scale 8388608.</td></tr><tr><td><strong>Noise Shaping</strong></td><td>OFF / ON</td><td>OFF</td><td>TPDF Wide only. 1.5 / −0.5 error feedback.</td></tr><tr><td><strong>Mode</strong></td><td>Benford Wide / TPDF Wide</td><td>Benford Wide</td><td>Signal-adaptive Benford rounding or conventional triangular dither.</td></tr><tr><td><strong>Bypass</strong></td><td>OFF / ON</td><td>OFF</td><td>Unquantized passthrough.</td></tr></tbody></table></div></section>
+<section><div class="container"><h2>Benford Wide</h2><p>Benford Wide compares floor and ceil candidates using their leading-digit histograms, feeds quantization error back with a signal-magnitude clamp, and decorrelates identical L/R decisions. It adds no TPDF random noise and is designed to gate toward silence.</p></div></section>
+<section><div class="container"><h2>TPDF Wide</h2><p>TPDF Wide sums two independent uniform random values per channel to produce a triangular PDF at exactly 1.0× LSB. Optional 1.5 / −0.5 noise shaping can push residual error upward in frequency.</p></div></section>
+<footer><div class="container"><p>ChameleonDither — Released under the GNU Affero General Public License v3.0.</p><p><a href="https://github.com/smallbutfine/ChameleonDither">GitHub Repository</a> | <a href="https://github.com/smallbutfine/audio-plugin-coder">APC Framework</a></p></div></footer>
+</body></html>
