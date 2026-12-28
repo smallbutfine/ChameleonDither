@@ -1,7 +1,18 @@
 <!DOCTYPE html>
 <html lang="zh"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ChameleonDither — 母带抖动</title><link rel="stylesheet" href="../style.css"><style>.crossbar{background:#0d1117;border-bottom:1px solid #30363d;padding:10px 20px;text-align:center;font-size:.85em}.crossbar a{color:#8b949e;text-decoration:none;padding:4px 10px;font-weight:500}.crossbar a:hover{color:#ffb000}.crossbar-sep{color:#30363d;margin:0 6px}</style></head><body>
 <div class="crossbar"><a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonDither/">Dither</a></div>
-<header><div class="container"><h1>CHAMELEON<span class="accent">DITHER</span></h1><p class="subtitle">母带抖动 — Benford Wide 与 TPDF Wide</p><nav><a href="index.html">首页</a><a href="manual.html">手册</a><a href="concepts.html">概念</a><a href="docs.html">文档</a><a href="download.html">下载</a><a href="../de/index.html">DE</a><a href="../es/index.html">ES</a><a href="../fr/index.html">FR</a><a href="../pt/index.html">PT</a><a href="../ru/index.html">RU</a><a href="index.html">ZH</a></nav></div></header>
-<section><div class="container"><h2>概览</h2><p>ChameleonDither 提供两种左右声道去相关的最终输出模式：随信号变化的 Benford Wide，以及经典 TPDF Wide。支持 16/24 位输出，可选 TPDF 噪声整形。</p><div class="feature-grid"><div class="feature-card"><h3>BENFORD WIDE</h3><p>Benford 首位数字直方图、误差反馈和左右声道去相关。不添加固定 TPDF 噪声。</p></div><div class="feature-card"><h3>TPDF WIDE</h3><p>完整 1.0× LSB 三角 TPDF，左右声道使用独立随机流。</p></div><div class="feature-card"><h3>16 / 24 位</h3><p>目标位深选择。默认 24 位。</p></div><div class="feature-card"><h3>噪声整形</h3><p>默认关闭，仅 TPDF Wide 使用 1.5 / −0.5 反馈。</p></div></div></div></section>
-<section><div class="container"><h2>放置位置</h2><p>放在所有处理器之后，紧邻 16/24 位渲染或导出之前。只抖动一次。</p></div></section>
-<footer><div class="container"><p>ChameleonDither — GNU AGPLv3。</p><p><a href="https://github.com/smallbutfine/ChameleonDither">GitHub 仓库</a></p></div></footer></body></html>
+<header><div class="container"><h1>CHAMELEON<span class="accent">DITHER</span></h1><p class="subtitle">母带抖动 — Benford Wide 与 TPDF Wide</p><nav>
+  <a href="index.html">Home</a>
+  <a href="manual.html">Manual</a>
+  <a href="concepts.html">Concepts</a>
+  <a href="docs.html">Docs</a>
+  <a href="download.html">Download</a>
+  <a href="de/index.html">DE</a>
+  <a href="es/index.html">ES</a>
+  <a href="fr/index.html">FR</a>
+  <a href="pt/index.html">PT</a>
+  <a href="ru/index.html">RU</a>
+  <a href="zh/index.html">ZH</a>
+</nav></div></header>
+<section><div class="container"><h2>概览</h2><p>ChameleonDither 提供两种最终输出模式：随信号变化的 Benford Wide，以及经典 TPDF Wide。支持 16/24 位输出，可选 TPDF 噪声整形。</p><div class="feature-grid"><div class="feature-card"><h3>BENFORD WIDE</h3><p>Benford 首位数字直方图、误差反馈和左右声道去相关。不添加固定 TPDF 噪声。</p></div><div class="feature-card"><h3>TPDF WIDE</h3><p>完整 1.0× LSB 三角 TPDF，左右声道使用独立随机流。</p></div><div class="feature-card"><h3>16 / 24 位</h3><p>目标位深选择，默认 24 位。</p></div><div class="feature-card"><h3>噪声整形</h3><p>默认关闭，仅 TPDF Wide 使用 1.5 / -0.5 反馈。</p></div></div></div></section>
+<footer><div class="container"><p>ChameleonDither — GNU AGPLv3。</p></div></footer></body></html>
