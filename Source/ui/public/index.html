@@ -1,0 +1,857 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ChameleonDither</title>
+<link rel="stylesheet" href="apc-ui/apc-core.css">
+<link rel="stylesheet" href="apc-ui/apc-components.css">
+<link rel="stylesheet" href="apc-ui/apc-widgets.css">
+<link rel="stylesheet" href="apc-ui/apc-viz.css">
+<style>
+  /* ChameleonDither — APC rem-plate (48 x 12 cells, 1 rem = 1 cell) */
+  :root {
+    --cols: 48; --rows: 8;
+    --apc-letterbox: #0a0a0a; --surface: #0a0a0a; --plate: #141414;
+    --plate-2: #1c1c1c; --plate-3: #242424; --inset: #0e0e0e;
+    --knob: #282828; --rule: #8a8a8a; --rule-2: #2c2c2c; --grip-ink: #6a6a6a;
+    --ink: #f2f2f2; --ink-2: #d0d0d0; --ink-3: #9a9a9a;
+    --accent: #ffb000; --accent-text: #ffc44d; --danger: #e0482d;
+    --t-label: max(9px, .5625rem);
+    --font-ui: 'Inter', system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { font-size: min(calc(100vw / var(--cols)), calc(100vh / var(--rows))); }
+  body {
+    margin: 0; min-height: 100vh; display: grid; place-items: center;
+    overflow: hidden; background: var(--apc-letterbox); color: var(--ink);
+    font-family: var(--font-ui); -webkit-font-smoothing: antialiased;
+  }
+  .apc-plate {
+    position: relative; width: calc(var(--cols) * 1rem); height: calc(var(--rows) * 1rem);
+    background: var(--plate); overflow: hidden; user-select: none; -webkit-user-select: none;
+  }
+  .plate-title {
+    position: absolute; left: 1rem; top: .7rem;
+    font-size: .8rem; font-weight: 600; letter-spacing: .18em; color: var(--ink);
+  }
+  .plate-sub {
+    position: absolute; left: 1rem; top: 1.55rem;
+    font-size: var(--t-label); color: var(--ink-3); letter-spacing: .04em;
+  }
+  .section {
+    position: absolute; background: var(--plate-2); border: 1px solid var(--rule-2);
+    border-radius: .25rem; padding: .5rem;
+  }
+  .section-title {
+    font-size: var(--t-label); font-weight: 600; letter-spacing: .12em;
+    color: var(--ink-3); text-transform: uppercase;
+  }
+  .section-note {
+    font-size: var(--t-label); color: var(--ink-3); line-height: 1.5; max-width: 11rem;
+  }
+
+  /* Knobs */
+  .knob-wrap {
+    position: absolute; display: flex; flex-direction: column; align-items: center;
+    justify-content: flex-start; gap: .3rem; outline: none; cursor: ns-resize; touch-action: none;
+  }
+  .knob-wrap:focus-visible { outline: 1px solid var(--accent); outline-offset: .15rem; }
+  .knob {
+    position: relative; width: 2.6rem; height: 2.6rem; flex: none;
+    background: linear-gradient(180deg, var(--plate-2), var(--knob));
+    border: 1px solid var(--rule); border-radius: 50%;
+  }
+  .knob-arc {
+    position: absolute; inset: -.22rem; border: .14rem solid transparent;
+    border-top-color: var(--accent); border-radius: 50%;
+    transform: rotate(var(--knob-arc-angle, -140deg)); pointer-events: none;
+  }
+  .knob-pointer { position: absolute; inset: 0; transform: rotate(var(--knob-angle, 0deg)); pointer-events: none; }
+  .knob-pointer::before {
+    content: ''; position: absolute; left: calc(50% - .06rem); top: .18rem;
+    width: .12rem; height: .6rem; border-radius: .06rem; background: var(--ink);
+  }
+  .knob-wrap:hover .knob { border-color: var(--ink-2); }
+  .knob-wrap:active .knob { border-color: var(--accent); }
+  .knob-label {
+    font-size: .5rem; color: var(--ink-2); text-transform: uppercase;
+    letter-spacing: .03em; text-align: center; white-space: nowrap; max-width: 5rem;
+  }
+  .knob-value { font-size: var(--t-label); color: var(--ink-3); text-align: center; }
+
+  /* Switches */
+  .switch-wrap {
+    position: absolute; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: .35rem; outline: none; cursor: pointer;
+  }
+  .switch-wrap:focus-visible { outline: 1px solid var(--accent); outline-offset: .15rem; }
+  .psw {
+    width: 1.8rem; height: 1rem; border-radius: .5rem; flex: none;
+    background: var(--inset); border: 1px solid var(--rule-2); position: relative;
+    transition: background .12s;
+  }
+  .psw-thumb {
+    position: absolute; top: .1rem; left: .12rem; width: .72rem; height: .72rem;
+    border-radius: 50%; background: var(--ink-3); transition: left .12s, background .12s;
+  }
+  .psw.on { background: var(--accent); border-color: var(--accent); }
+  .psw.on .psw-thumb { left: calc(100% - .84rem); background: #1a1200; }
+
+  /* Corner resize grip */
+  .corner-grip {
+    position: absolute; right: .35rem; bottom: .35rem; width: 1rem; height: 1rem;
+    cursor: nwse-resize; opacity: .7;
+    border-right: 2px solid var(--grip-ink); border-bottom: 2px solid var(--grip-ink);
+  }
+  .corner-grip:hover { opacity: 1; border-color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="apc-plate">
+  <div class="plate-title">CHAMELEON DITHER</div>
+  <div class="plate-sub" title="WHAT / EFFECT / HOW — Mastering Position: place ChameleonDither as the final process in your signal chain, once, immediately before 16/24-bit output or bounce. Dither should never be added earlier and then followed by further processing; that defeats its purpose and can add energy repeatedly. Target 24 bit for low-noise/high-resolution work or 16 bit for a conventional fixed-point delivery. Benford Wide is the default for a quiet signal-adaptive result; TPDF Wide is the conventional independent, fixed triangular dither fallback.">Mastering dither &mdash; last in the chain, just before bounce.</div>
+
+  <div class="switch-wrap" data-param="chmd_bits" tabindex="0" role="switch" aria-checked="true" aria-label="Target Bits" title="WHAT / EFFECT / HOW — Target Bit Depth: selects the grid to which the final signal is quantized. 16 bit is the traditional mastering/CD target and produces the largest, most audible LSB steps; 24 bit leaves the LSB grid extremely fine and is the normal near-transparent mastering state. The switch is off for 16 bit and on for 24 bit; 24 bit is the default. Use 16 bit only when you are intentionally delivering 16-bit fixed-point audio; do not add dither repeatedly."
+       style="left:3rem;top:3.2rem;width:6rem;height:2.6rem;">
+    <div class="psw on" id="psw-bits"><div class="psw-thumb"></div></div>
+    <div class="knob-label">TARGET BITS</div>
+    <div class="knob-value" id="val-bits"></div>
+  </div>
+
+  <div class="switch-wrap" data-param="chmd_shaping" tabindex="0" role="switch" aria-checked="false" aria-label="Noise Shaping" title="WHAT / EFFECT / HOW — Noise Shaping: applies 1.5/-0.5 error feedback in TPDF Wide mode, moving quantization error into the upper part of the spectrum where hearing is generally less sensitive. It is not the Benford decision engine: Benford Wide has its own internal signal-tracking shaping and no added random noise. Noise Shaping is off by default. Turn it on for TPDF Wide/16-bit work if you want less low-level midrange noise and can accept more high-frequency noise; turn it off for a flatter, unshaped TPDF result."
+       style="left:14rem;top:3.2rem;width:6rem;height:2.6rem;">
+    <div class="psw" id="psw-shaping"><div class="psw-thumb"></div></div>
+    <div class="knob-label">NOISE SHAPING</div>
+  </div>
+
+  <div class="switch-wrap" data-param="chmd_mode" tabindex="0" role="switch" aria-checked="true" aria-label="Mode" title="WHAT / EFFECT / HOW — Algorithm Switch: Benford Wide (ON/default) uses Benford-law leading-digit statistics to choose floor or ceil for each channel, feeds the quantization error back with a clamp based on the current signal, and decorrelates identical L/R decisions. It adds no TPDF noise and is designed to gate quietly on silence. TPDF Wide (OFF) adds the technically complete one-LSB triangular probability distribution: two equal random draws sum to a triangular PDF, at exactly 1.0× amount, with separate, differently seeded noise streams per channel. Use Benford Wide for low-noise signal-adaptive behavior; use TPDF Wide for textbook fixed-point dither. Both are put last in the chain, once, immediately before the 16/24-bit output/bounce."
+       style="left:26rem;top:3.2rem;width:6rem;height:2.6rem;">
+    <div class="psw on" id="psw-mode"><div class="psw-thumb"></div></div>
+    <div class="knob-label">MODE</div>
+    <div class="knob-value" id="val-mode"></div>
+  </div>
+
+  <div class="switch-wrap" data-param="chmd_bypass" tabindex="0" role="switch" aria-checked="false" aria-label="Bypass" title="WHAT / EFFECT / HOW — Bypass: bypasses every dither and quantization action. The plugin does not clamp or round the audio in this state, so the DAW-hosted signal passes through as provided. Click the switch to bypass; click again to restore the selected target bit depth and algorithm. Use bypass for instant before/after comparison, not as a second dither stage."
+       style="left:38rem;top:3.2rem;width:6rem;height:2.6rem;">
+    <div class="psw" id="psw-bypass"><div class="psw-thumb"></div></div>
+    <div class="knob-label">BYPASS</div>
+  </div>
+
+  <div class="corner-grip" id="corner-grip" title="WHAT / EFFECT / HOW — Resize: drag the lower-right corner to scale the plugin window from 50% to 300%. The plate keeps its 48:8 aspect ratio, and the scale is stored for future openings."></div>
+</div>
+
+<script>
+/*!
+  ==============================================================================
+
+   This file is part of the JUCE framework.
+   Copyright (c) Raw Material Software Limited
+
+   JUCE is an open source framework subject to commercial or open source
+   licensing.
+
+   By downloading, installing, or using the JUCE framework, or combining the
+   JUCE framework with any other source code, object code, content or any other
+   copyrightable work, you agree to the terms of the JUCE End User Licence
+   Agreement, and all incorporated terms including the JUCE Privacy Policy and
+   the JUCE Website Terms of Service, as applicable, which will bind you. If you
+   do not agree to the terms of these agreements, we will not license the JUCE
+   framework to you, and you must discontinue the installation or download
+   process and cease use of the JUCE framework.
+
+   JUCE End User Licence Agreement: https://juce.com/legal/juce-9-licence/
+   JUCE Privacy Policy: https://juce.com/juce-privacy-policy
+   JUCE Website Terms of Service: https://juce.com/juce-website-terms-of-service/
+
+   Or:
+
+   You may also use this code under the terms of the AGPLv3:
+   https://www.gnu.org/licenses/agpl-3.0.en.html
+
+   THE JUCE FRAMEWORK IS PROVIDED "AS IS" WITHOUT ANY WARRANTY, AND ALL
+   WARRANTIES, WHETHER EXPRESSED OR IMPLIED, INCLUDING WARRANTY OF
+   MERCHANTABILITY OR FITNESS FOR A PARTICULAR PURPOSE, ARE DISCLAIMED.
+
+  ==============================================================================
+*/
+var __getOwnPropSymbols = Object.getOwnPropertySymbols;
+var __hasOwnProp = Object.prototype.hasOwnProperty;
+var __propIsEnum = Object.prototype.propertyIsEnumerable;
+var __typeError = (msg) => {
+  throw TypeError(msg);
+};
+var __objRest = (source, exclude) => {
+  var target = {};
+  for (var prop in source)
+    if (__hasOwnProp.call(source, prop) && exclude.indexOf(prop) < 0)
+      target[prop] = source[prop];
+  if (source != null && __getOwnPropSymbols)
+    for (var prop of __getOwnPropSymbols(source)) {
+      if (exclude.indexOf(prop) < 0 && __propIsEnum.call(source, prop))
+        target[prop] = source[prop];
+    }
+  return target;
+};
+var __accessCheck = (obj, member, msg) => member.has(obj) || __typeError("Cannot " + msg);
+var __privateAdd = (obj, member, value) => member.has(obj) ? __typeError("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
+var __privateMethod = (obj, member, method) => (__accessCheck(obj, member, "access private method"), method);
+
+// src/check_native_interop.ts
+var JuceInitialisationData = class {
+  constructor() {
+    this.__juce__platform = [];
+    this.__juce__functions = [];
+    this.__juce__registeredGlobalEventIds = [];
+    this.__juce__sliders = [];
+    this.__juce__toggles = [];
+    this.__juce__comboBoxes = [];
+  }
+};
+var ListenerList = class {
+  constructor() {
+    this.listeners = /* @__PURE__ */ new Map();
+    this.listenerId = 0;
+  }
+  addListener(fn) {
+    const newListenerId = this.listenerId++;
+    this.listeners.set(newListenerId, fn);
+    return newListenerId;
+  }
+  removeListener(id) {
+    if (this.listeners.has(id)) {
+      this.listeners.delete(id);
+    }
+  }
+  callListeners(payload) {
+    for (const [, value] of this.listeners) {
+      value(payload);
+    }
+  }
+};
+var EventListenerList = class {
+  constructor() {
+    this.eventListeners = /* @__PURE__ */ new Map();
+  }
+  addEventListener(eventId, fn) {
+    let list = this.eventListeners.get(eventId);
+    if (!list) {
+      list = new ListenerList();
+      this.eventListeners.set(eventId, list);
+    }
+    const id = list.addListener(fn);
+    return [eventId, id];
+  }
+  removeEventListener([eventId, id]) {
+    var _a;
+    (_a = this.eventListeners.get(eventId)) == null ? void 0 : _a.removeListener(id);
+  }
+  emitEvent(eventId, object) {
+    var _a;
+    (_a = this.eventListeners.get(eventId)) == null ? void 0 : _a.callListeners(object);
+  }
+};
+var Backend = class {
+  constructor() {
+    this.listeners = new EventListenerList();
+  }
+  /**
+   * Registers a function to listen to events emitted by the backend. The backend can
+   * emit such events by calling WebBrowserComponent::emitEventIfBrowserIsVisible.
+   *
+   * @param eventId The identifier of the emitted event.
+   * @param fn      The function to be called when the event is received.
+   */
+  addEventListener(eventId, fn) {
+    return this.listeners.addEventListener(eventId, fn);
+  }
+  removeEventListener(handle) {
+    this.listeners.removeEventListener(handle);
+  }
+  /**
+   * Sends an event from the frontend to the native backend.
+   *
+   * @param eventId The identifier of the event to emit.
+   * @param object  The payload to send along with the event.
+   */
+  emitEvent(eventId, object) {
+    window.__JUCE__.postMessage(
+      JSON.stringify({ eventId, payload: object })
+    );
+  }
+  /**
+   * Internal function called by the JUCE backend implementation.
+   *
+   * User Javascript code running inside the WebView should not call this
+   * function.
+   *
+   * @param eventId The identifier of the event to emit.
+   * @param object  The JSON-encoded payload to send along with the event.
+   */
+  emitByBackend(eventId, object) {
+    this.listeners.emitEvent(eventId, JSON.parse(object));
+  }
+};
+if (typeof window.__JUCE__ !== "undefined" && typeof window.__JUCE__.getAndroidUserScripts !== "undefined" && typeof window.inAndroidUserScriptEval === "undefined") {
+  window.inAndroidUserScriptEval = true;
+  (0, eval)(window.__JUCE__.getAndroidUserScripts());
+  delete window.inAndroidUserScriptEval;
+}
+if (typeof window.__JUCE__ === "undefined") {
+  console.warn(
+    "The 'window.__JUCE__' object is undefined. Native integration features will not work. Defining a placeholder 'window.__JUCE__' object."
+  );
+  window.__JUCE__ = {};
+}
+if (typeof window.__JUCE__.postMessage === "undefined") {
+  window.__JUCE__.postMessage = function() {
+  };
+}
+if (typeof window.__JUCE__.initialisationData === "undefined") {
+  window.__JUCE__.initialisationData = new JuceInitialisationData();
+}
+if (typeof window.__JUCE__.backend === "undefined") {
+  window.__JUCE__.backend = new Backend();
+}
+
+// src/index.ts
+var PromiseHandler = class {
+  constructor() {
+    this.lastPromiseId = 0;
+    this.promises = /* @__PURE__ */ new Map();
+    window.__JUCE__.backend.addEventListener("__juce__complete", (payload) => {
+      const { promiseId, result } = payload;
+      const entry = this.promises.get(promiseId);
+      if (entry) {
+        entry.resolve(result);
+        this.promises.delete(promiseId);
+      }
+    });
+  }
+  createPromise() {
+    const promiseId = this.lastPromiseId++;
+    const result = new Promise((resolve, reject) => {
+      this.promises.set(promiseId, { resolve, reject });
+    });
+    return [promiseId, result];
+  }
+};
+var promiseHandler = new PromiseHandler();
+function getNativeFunction(name) {
+  if (!window.__JUCE__.initialisationData.__juce__functions.includes(name))
+    console.warn(
+      `Creating native function binding for '${name}', which is unknown to the backend`
+    );
+  const f = (...args) => {
+    const [promiseId, result] = promiseHandler.createPromise();
+    window.__JUCE__.backend.emitEvent("__juce__invoke", {
+      name,
+      params: args,
+      resultId: promiseId
+    });
+    return result;
+  };
+  return f;
+}
+var versionCheckFunctionName = "__juce__reportJuceFrameworkWebViewVersion";
+if (window.__JUCE__.initialisationData.__juce__functions.includes(
+  versionCheckFunctionName
+)) {
+  getNativeFunction(versionCheckFunctionName)(
+    "1.0.0"
+  ).then((backendVersion) => {
+    if (backendVersion !== "1.0.0") {
+      console.warn(
+        `The backend expected a @juce-framework/webview version of ${backendVersion}, but got ${"1.0.0"}. You should use matching backend and frontend versions.`
+      );
+    }
+  });
+}
+var ListenerList2 = class {
+  constructor() {
+    this.listeners = /* @__PURE__ */ new Map();
+    this.listenerId = 0;
+  }
+  addListener(fn) {
+    const newListenerId = this.listenerId++;
+    this.listeners.set(newListenerId, fn);
+    return newListenerId;
+  }
+  removeListener(id) {
+    if (this.listeners.has(id)) {
+      this.listeners.delete(id);
+    }
+  }
+  callListeners() {
+    for (const [, value] of this.listeners) {
+      value();
+    }
+  }
+};
+var BasicControl_valueChangedEventId = "valueChanged";
+var BasicControl_propertiesChangedId = "propertiesChanged";
+var SliderControl_sliderDragStartedEventId = "sliderDragStarted";
+var SliderControl_sliderDragEndedEventId = "sliderDragEnded";
+var SliderState = class {
+  constructor(name) {
+    this.scaledValue = 0;
+    this.properties = {
+      start: 0,
+      end: 1,
+      skew: 1,
+      name: "",
+      label: "",
+      numSteps: 100,
+      interval: 0,
+      parameterIndex: -1
+    };
+    this.valueChangedEvent = new ListenerList2();
+    this.propertiesChangedEvent = new ListenerList2();
+    if (!window.__JUCE__.initialisationData.__juce__sliders.includes(name))
+      console.warn(
+        "Creating SliderState for '" + name + "', which is unknown to the backend"
+      );
+    this.name = name;
+    this.identifier = "__juce__slider" + this.name;
+    window.__JUCE__.backend.addEventListener(
+      this.identifier,
+      (event) => this.handleEvent(event)
+    );
+    window.__JUCE__.backend.emitEvent(this.identifier, {
+      eventType: "requestInitialUpdate"
+    });
+  }
+  /**
+   * Sets the normalised value of the corresponding backend parameter. This value is always in the
+   * [0, 1] range (inclusive).
+   *
+   * The meaning of this range is the same as in the case of
+   * AudioProcessorParameter::getValue() (C++).
+   *
+   * @param {String} name
+   */
+  setNormalisedValue(newValue) {
+    this.scaledValue = this.snapToLegalValue(
+      this.normalisedToScaledValue(newValue)
+    );
+    window.__JUCE__.backend.emitEvent(this.identifier, {
+      eventType: BasicControl_valueChangedEventId,
+      value: this.scaledValue
+    });
+  }
+  /**
+   * This function should be called first thing when the user starts interacting with the slider.
+   */
+  sliderDragStarted() {
+    window.__JUCE__.backend.emitEvent(this.identifier, {
+      eventType: SliderControl_sliderDragStartedEventId
+    });
+  }
+  /**
+   * This function should be called when the user finished the interaction with the slider.
+   */
+  sliderDragEnded() {
+    window.__JUCE__.backend.emitEvent(this.identifier, {
+      eventType: SliderControl_sliderDragEndedEventId
+    });
+  }
+  /** Internal. */
+  handleEvent(event) {
+    const e = event;
+    if (e.eventType === BasicControl_valueChangedEventId) {
+      this.scaledValue = e.value;
+      this.valueChangedEvent.callListeners();
+    }
+    if (e.eventType === BasicControl_propertiesChangedId) {
+      let _a = e, { eventType: _ } = _a, rest = __objRest(_a, ["eventType"]);
+      this.properties = rest;
+      this.propertiesChangedEvent.callListeners();
+    }
+  }
+  /**
+   * Returns the scaled value of the parameter. This corresponds to the return value of
+   * NormalisableRange::convertFrom0to1() (C++). This value will differ from a linear
+   * [0, 1] range if a non-default NormalisableRange was set for the parameter.
+   */
+  getScaledValue() {
+    return this.scaledValue;
+  }
+  /**
+   * Returns the normalised value of the corresponding backend parameter. This value is always in the
+   * [0, 1] range (inclusive).
+   *
+   * The meaning of this range is the same as in the case of
+   * AudioProcessorParameter::getValue() (C++).
+   *
+   * @param {String} name
+   */
+  getNormalisedValue() {
+    return Math.pow(
+      (this.scaledValue - this.properties.start) / (this.properties.end - this.properties.start),
+      this.properties.skew
+    );
+  }
+  /** Internal. */
+  normalisedToScaledValue(normalisedValue) {
+    return Math.pow(normalisedValue, 1 / this.properties.skew) * (this.properties.end - this.properties.start) + this.properties.start;
+  }
+  /** Internal. */
+  snapToLegalValue(value) {
+    const interval = this.properties.interval;
+    if (interval == 0) return value;
+    const start = this.properties.start;
+    const clamp = (val, min = 0, max = 1) => Math.max(min, Math.min(max, val));
+    return clamp(
+      start + interval * Math.floor((value - start) / interval + 0.5),
+      this.properties.start,
+      this.properties.end
+    );
+  }
+};
+var sliderStates = /* @__PURE__ */ new Map();
+for (const sliderName of window.__JUCE__.initialisationData.__juce__sliders)
+  sliderStates.set(sliderName, new SliderState(sliderName));
+function getSliderState(name) {
+  let state = sliderStates.get(name);
+  if (!state) {
+    state = new SliderState(name);
+    sliderStates.set(name, state);
+  }
+  return state;
+}
+var ToggleState = class {
+  constructor(name) {
+    this.value = false;
+    this.properties = {
+      name: "",
+      parameterIndex: -1
+    };
+    this.valueChangedEvent = new ListenerList2();
+    this.propertiesChangedEvent = new ListenerList2();
+    if (!window.__JUCE__.initialisationData.__juce__toggles.includes(name))
+      console.warn(
+        "Creating ToggleState for '" + name + "', which is unknown to the backend"
+      );
+    this.name = name;
+    this.identifier = "__juce__toggle" + this.name;
+    window.__JUCE__.backend.addEventListener(
+      this.identifier,
+      (event) => this.handleEvent(event)
+    );
+    window.__JUCE__.backend.emitEvent(this.identifier, {
+      eventType: "requestInitialUpdate"
+    });
+  }
+  /** Returns the value corresponding to the associated WebToggleRelay's (C++) state. */
+  getValue() {
+    return this.value;
+  }
+  /** Informs the backend to change the associated WebToggleRelay's (C++) state. */
+  setValue(newValue) {
+    this.value = newValue;
+    window.__JUCE__.backend.emitEvent(this.identifier, {
+      eventType: BasicControl_valueChangedEventId,
+      value: this.value
+    });
+  }
+  /** Internal. */
+  handleEvent(event) {
+    const e = event;
+    if (e.eventType == BasicControl_valueChangedEventId) {
+      this.value = e.value;
+      this.valueChangedEvent.callListeners();
+    }
+    if (e.eventType == BasicControl_propertiesChangedId) {
+      let _a = e, { eventType: _ } = _a, rest = __objRest(_a, ["eventType"]);
+      this.properties = rest;
+      this.propertiesChangedEvent.callListeners();
+    }
+  }
+};
+var toggleStates = /* @__PURE__ */ new Map();
+for (const name of window.__JUCE__.initialisationData.__juce__toggles)
+  toggleStates.set(name, new ToggleState(name));
+function getToggleState(name) {
+  let state = toggleStates.get(name);
+  if (!state) {
+    state = new ToggleState(name);
+    toggleStates.set(name, state);
+  }
+  return state;
+}
+var ComboBoxState = class {
+  constructor(name) {
+    this.value = 0;
+    this.properties = {
+      name: "",
+      parameterIndex: -1,
+      choices: []
+    };
+    this.valueChangedEvent = new ListenerList2();
+    this.propertiesChangedEvent = new ListenerList2();
+    if (!window.__JUCE__.initialisationData.__juce__comboBoxes.includes(name))
+      console.warn(
+        "Creating ComboBoxState for '" + name + "', which is unknown to the backend"
+      );
+    this.name = name;
+    this.identifier = "__juce__comboBox" + this.name;
+    window.__JUCE__.backend.addEventListener(
+      this.identifier,
+      (event) => this.handleEvent(event)
+    );
+    window.__JUCE__.backend.emitEvent(this.identifier, {
+      eventType: "requestInitialUpdate"
+    });
+  }
+  /**
+   * Returns the value corresponding to the associated WebComboBoxRelay's (C++) state.
+   *
+   * This is an index identifying which element of the properties.choices array is currently
+   * selected.
+   */
+  getChoiceIndex() {
+    return Math.round(this.value * (this.properties.choices.length - 1));
+  }
+  /**
+   * Informs the backend to change the associated WebComboBoxRelay's (C++) state.
+   *
+   * This should be called with the index identifying the selected element from the
+   * properties.choices array.
+   */
+  setChoiceIndex(index) {
+    const numItems = this.properties.choices.length;
+    this.value = numItems > 1 ? index / (numItems - 1) : 0;
+    window.__JUCE__.backend.emitEvent(this.identifier, {
+      eventType: BasicControl_valueChangedEventId,
+      value: this.value
+    });
+  }
+  /** Internal. */
+  handleEvent(event) {
+    const e = event;
+    if (e.eventType == BasicControl_valueChangedEventId) {
+      this.value = e.value;
+      this.valueChangedEvent.callListeners();
+    }
+    if (e.eventType == BasicControl_propertiesChangedId) {
+      let _a = e, { eventType: _ } = _a, rest = __objRest(_a, ["eventType"]);
+      this.properties = rest;
+      this.propertiesChangedEvent.callListeners();
+    }
+  }
+};
+var comboBoxStates = /* @__PURE__ */ new Map();
+for (const name of window.__JUCE__.initialisationData.__juce__comboBoxes)
+  comboBoxStates.set(name, new ComboBoxState(name));
+function getComboBoxState(name) {
+  let state = comboBoxStates.get(name);
+  if (!state) {
+    state = new ComboBoxState(name);
+    comboBoxStates.set(name, state);
+  }
+  return state;
+}
+function getBackendResourceAddress(path) {
+  const platform = window.__JUCE__.initialisationData.__juce__platform.length > 0 ? window.__JUCE__.initialisationData.__juce__platform[0] : "";
+  if (platform == "windows" || platform == "android")
+    return "https://juce.backend/" + path;
+  if (platform == "macos" || platform == "ios" || platform == "linux")
+    return "juce://juce.backend/" + path;
+  console.warn(
+    "getBackendResourceAddress() called, but no JUCE native backend is detected."
+  );
+  return path;
+}
+var _ControlParameterIndexUpdater_instances, getControlParameterIndex_fn;
+var ControlParameterIndexUpdater = class {
+  constructor(controlParameterIndexAnnotation) {
+    __privateAdd(this, _ControlParameterIndexUpdater_instances);
+    this.lastElement = null;
+    this.lastControlParameterIndex = -1;
+    this.controlParameterIndexAnnotation = controlParameterIndexAnnotation;
+  }
+  handleMouseMove(event) {
+    const currentElement = document.elementFromPoint(
+      event.clientX,
+      event.clientY
+    );
+    if (currentElement === this.lastElement) return;
+    this.lastElement = currentElement;
+    let controlParameterIndex = -1;
+    if (currentElement !== null)
+      controlParameterIndex = __privateMethod(this, _ControlParameterIndexUpdater_instances, getControlParameterIndex_fn).call(this, currentElement);
+    if (controlParameterIndex === this.lastControlParameterIndex) return;
+    this.lastControlParameterIndex = controlParameterIndex;
+    window.__JUCE__.backend.emitEvent(
+      "__juce__controlParameterIndexChanged",
+      controlParameterIndex
+    );
+  }
+};
+_ControlParameterIndexUpdater_instances = new WeakSet();
+//==============================================================================
+getControlParameterIndex_fn = function(element) {
+  const isValidNonRootElement = (e) => {
+    return e !== null && e !== document.documentElement;
+  };
+  while (isValidNonRootElement(element)) {
+    if (element.hasAttribute(this.controlParameterIndexAnnotation)) {
+      const attribute = element.getAttribute(
+        this.controlParameterIndexAnnotation
+      );
+      const attributeValue = Number(attribute);
+      if (attribute === null || Number.isNaN(attributeValue)) {
+        console.error(
+          `Expected the "${this.controlParameterIndexAnnotation}" attribute to be a number,
+             got "${attributeValue}". You should set this attribute to the parameterIndex member
+             of the corresponding SliderState, ToggleState or ComboBoxState object's properties.`
+        );
+        return -1;
+      }
+      return attributeValue;
+    }
+    element = element.parentElement;
+  }
+  return -1;
+};
+window.Juce = { ControlParameterIndexUpdater, getBackendResourceAddress, getComboBoxState, getNativeFunction, getSliderState, getToggleState };
+</script>
+
+<!-- APC_KIT_SCRIPTS -->
+
+<script>
+(function () {
+  'use strict';
+
+  /* Switch params: threshold above which the switch reads "on", plus an
+     optional value readout format (bits scaled values are 16/24, not 0/1). */
+  var switchSpecs = {
+    chmd_bits:    { threshold: 20,  format: function (v) { return v > 20 ? '24 bit' : '16 bit'; } },
+    chmd_mode:    { threshold: 0.5, format: function (v) { return v > 0.5 ? 'BENFORD W' : 'TPDF W'; } },
+    chmd_shaping: { threshold: 0.5 },
+    chmd_bypass:  { threshold: 0.5 }
+  };
+
+  var clamp01 = function (v) { return Math.max(0, Math.min(1, v)); };
+
+  /* Knobs (JUCE slider relays) */
+  document.querySelectorAll('.knob-wrap').forEach(function (wrap) {
+    var paramId = wrap.getAttribute('data-param');
+    var spec = params[paramId];
+    var knob = wrap.querySelector('.knob');
+    var arc = wrap.querySelector('.knob-arc');
+    var pointer = wrap.querySelector('.knob-pointer');
+    var valEl = wrap.querySelector('.knob-value');
+    var state = window.Juce.getSliderState(paramId);
+
+    function render () {
+      var norm = clamp01(state.getNormalisedValue());
+      var angle = -140 + norm * 280;
+      if (pointer) pointer.style.transform = 'rotate(' + angle + 'deg)';
+      if (arc) arc.style.transform = 'rotate(' + angle + 'deg)';
+      if (knob) knob.style.setProperty('--knob-angle', angle + 'deg');
+      if (valEl) valEl.textContent = spec.format(state.getScaledValue());
+      wrap.setAttribute('aria-valuenow', String(Math.round(norm * 100)));
+    }
+    state.valueChangedEvent.addListener(render);
+    render();
+
+    var dragging = false, startY = 0, startNorm = 0;
+    wrap.addEventListener('pointerdown', function (e) {
+      dragging = true;
+      startY = e.clientY;
+      startNorm = state.getNormalisedValue();
+      state.sliderDragStarted();
+      try { wrap.setPointerCapture(e.pointerId); } catch (err) {}
+      e.preventDefault();
+    });
+    wrap.addEventListener('pointermove', function (e) {
+      if (!dragging) return;
+      var norm = clamp01(startNorm + (startY - e.clientY) / 180);
+      state.setNormalisedValue(norm);
+      e.preventDefault();
+    });
+    var endDrag = function () {
+      if (!dragging) return;
+      dragging = false;
+      state.sliderDragEnded();
+    };
+    wrap.addEventListener('pointerup', endDrag);
+    wrap.addEventListener('pointercancel', endDrag);
+
+    wrap.addEventListener('keydown', function (e) {
+      var step = e.shiftKey ? 0.1 : 0.01;
+      var norm = state.getNormalisedValue();
+      if (e.key === 'ArrowUp' || e.key === 'ArrowRight') norm += step;
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowLeft') norm -= step;
+      else if (e.key === 'Home') norm = 0;
+      else if (e.key === 'End') norm = 1;
+      else return;
+      e.preventDefault();
+      state.sliderDragStarted();
+      state.setNormalisedValue(clamp01(norm));
+      state.sliderDragEnded();
+    });
+  });
+
+  /* Switches (bool params driven through their slider relays, 0/1) */
+  document.querySelectorAll('.switch-wrap').forEach(function (wrap) {
+    var paramId = wrap.getAttribute('data-param');
+    var spec = switchSpecs[paramId] || { threshold: 0.5 };
+    var psw = wrap.querySelector('.psw');
+    var valEl = wrap.querySelector('.knob-value');
+    var state = window.Juce.getSliderState(paramId);
+
+    function isOn () { return state.getScaledValue() > spec.threshold; }
+
+    function render () {
+      var on = isOn();
+      if (psw) psw.classList.toggle('on', on);
+      wrap.setAttribute('aria-checked', on ? 'true' : 'false');
+      if (valEl && spec.format) valEl.textContent = spec.format(state.getScaledValue());
+    }
+    state.valueChangedEvent.addListener(render);
+    render();
+
+    function toggle () {
+      state.sliderDragStarted();
+      state.setNormalisedValue(isOn() ? 0 : 1);
+      state.sliderDragEnded();
+    }
+    wrap.addEventListener('click', toggle);
+    wrap.addEventListener('keydown', function (e) {
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); }
+    });
+  });
+
+  /* Corner grip */
+  var grip = document.getElementById('corner-grip');
+  if (grip) {
+    var gripStart = window.Juce.getNativeFunction('resizeGripStart');
+    var gripMove = window.Juce.getNativeFunction('resizeGrip');
+    var gripEnd = window.Juce.getNativeFunction('resizeGripEnd');
+    var gripActive = false, gripStartX = 0;
+    grip.addEventListener('pointerdown', function (e) {
+      gripActive = true;
+      gripStartX = e.clientX;
+      gripStart();
+      try { grip.setPointerCapture(e.pointerId); } catch (err) {}
+      e.preventDefault();
+    });
+    grip.addEventListener('pointermove', function (e) {
+      if (!gripActive) return;
+      gripMove(e.clientX - gripStartX);
+      e.preventDefault();
+    });
+    var gripStop = function () {
+      if (!gripActive) return;
+      gripActive = false;
+      gripEnd();
+    };
+    grip.addEventListener('pointerup', gripStop);
+    grip.addEventListener('pointercancel', gripStop);
+  }
+})();
+</script>
+</body>
+</html>

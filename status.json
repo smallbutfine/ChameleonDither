@@ -1,0 +1,10 @@
+{
+  "plugin_name": "ChameleonDither",
+  "version": "v0.1.0",
+  "ui_framework": "webview",
+  "formats": {
+    "clap": true,
+    "clap_id": "com.smallbutfine.chameleondither",
+    "clap_features": ["audio-effect"]
+  }
+}
