@@ -1,29 +1,6 @@
-<!DOCTYPE html><html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChameleonDither - Conceitos</title><link rel="stylesheet" href="../style.css"><style>.crossbar{background:#0d1117;border-bottom:1px solid #30363d;padding:10px 20px;text-align:center;font-size:.85em}.crossbar a{color:#8b949e;text-decoration:none;padding:4px 10px;font-weight:500}.crossbar a:hover{color:#ffb000}.crossbar-sep{color:#30363d;margin:0 6px}</style></head><body><div class="crossbar">
-  <a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a>
-  <span class="crossbar-sep">|</span>
-  <a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a>
-  <span class="crossbar-sep">|</span>
-  <a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a>
-  <span class="crossbar-sep">|</span>
-  <a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a>
-  <span class="crossbar-sep">|</span>
-  <a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a>
-  <span class="crossbar-sep">|</span>
-  <a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a>
-  <span class="crossbar-sep">|</span>
-  <a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a>
-  <span class="crossbar-sep">|</span>
-  <a href="https://smallbutfine.github.io/ChameleonDither/">Dither</a>
-</div><header><div class="container"><h1>CHAMELEON<span class="accent">DITHER</span></h1><p class="subtitle">Conceitos</p><nav>
-      <a href="../index.html">Home</a>
-      <a href="../manual.html">Manual</a>
-      <a href="../concepts.html">Concepts</a>
-      <a href="../docs.html">Docs</a>
-      <a href="../download.html">Download</a>
-      <a href="../de/index.html">DE</a>
-      <a href="../es/index.html">ES</a>
-      <a href="../fr/index.html">FR</a>
-      <a href="../pt/index.html">PT</a>
-      <a href="../ru/index.html">RU</a>
-      <a href="../zh/index.html">ZH</a>
-    </nav></div></header><section><div class="container"><h2>Por que dither</h2><p>Converter para 16/24 bits perde informação em baixo nível. Dither torna o erro menos correlacionado ao sinal.</p><h2>Benford Wide</h2><p>Nenhum ruído TPDF fixo é adicionado. Floor/ceil seguem histogramas Benford e o erro é realimentado.</p><h2>TPDF Wide</h2><p>Dois ruídos uniformes independentes formam PDF triangular em 1,0x LSB.</p><h2>Posição</h2><p>Por último, uma vez, antes do render/bounce 16/24 bits.</p></div></section><footer><div class="container"><p>ChameleonDither - GNU AGPLv3.</p></div></footer></body></html>
+<!DOCTYPE html>
+<html lang="pt"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ChameleonDither — Conceitos</title><link rel="stylesheet" href="../style.css"><style>.crossbar{background:#0d1117;border-bottom:1px solid #30363d;padding:10px 20px;text-align:center;font-size:.85em}.crossbar a{color:#8b949e;text-decoration:none;padding:4px 10px;font-weight:500}.crossbar a:hover{color:#ffb000}.crossbar-sep{color:#30363d;margin:0 6px}</style></head><body>
+<div class="crossbar"><a href="https://smallbutfine.github.io/ChameleonTools/">ChameleonTools</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonDrummer/">Drummer</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/TaraDSP/">TaraDSP</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/stringselectorapp/">StringSelector</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonRecorder/">Recorder</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonConsole/">Console</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonProcessor/">Processor</a><span class="crossbar-sep">|</span><a href="https://smallbutfine.github.io/ChameleonDither/">Dither</a></div>
+<header><div class="container"><h1>CHAMELEON<span class="accent">DITHER</span></h1><p class="subtitle">Conceitos</p><nav><a href="index.html">Início</a><a href="manual.html">Manual</a><a href="concepts.html">Conceitos</a><a href="docs.html">Docs</a><a href="download.html">Download</a></nav></div></header>
+<section><div class="container"><h2>Por que dither</h2><p>Reduzir para 16/24 bits perde informação em baixo nível. Dither torna o erro de quantização menos correlacionado ao sinal.</p><h2>Benford Wide</h2><p>Nenhum ruído TPDF fixo é adicionado. Floor/ceil seguem histogramas Benford e o erro é limitado pela amplitude do sinal.</p><h2>TPDF Wide</h2><p>Dois ruídos uniformes independentes formam PDF triangular em 1,0× LSB.</p><h2>Posição</h2><p>Último na cadeia, uma única vez, imediatamente antes do render/bounce 16/24 bits.</p></div></section>
+<footer><div class="container"><p>ChameleonDither — GNU AGPLv3.</p></div></footer></body></html>
